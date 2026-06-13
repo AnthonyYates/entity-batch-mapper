@@ -1,0 +1,1132 @@
+{
+  "ContactId": 19,
+  "Name": "Hugo Enterprises",
+  "Department": "Mega Industry",
+  "OrgNr": "1231231231",
+  "Number1": "",
+  "Number2": "123123123123123123123",
+  "UpdatedDate": "2026-04-30T12:51:15",
+  "CreatedDate": "2020-02-11T19:32:14",
+  "Emails": [],
+  "Interests": [
+    {
+      "Id": 4,
+      "Name": "Generic Interest",
+      "ToolTip": "Generic Interest",
+      "Deleted": false,
+      "Rank": 4,
+      "Type": "contint",
+      "ColorBlock": 0,
+      "IconHint": "contint",
+      "Selected": false,
+      "LastChanged": "0001-01-01T00:00:00Z",
+      "ChildItems": [],
+      "ExtraInfo": "",
+      "StyleHint": "",
+      "Hidden": false,
+      "FullName": null,
+      "TableRight": null,
+      "FieldProperties": {}
+    },
+    {
+      "Id": 3,
+      "Name": "Major Account",
+      "ToolTip": "Major Account",
+      "Deleted": false,
+      "Rank": 3,
+      "Type": "contint",
+      "ColorBlock": 0,
+      "IconHint": "contint",
+      "Selected": false,
+      "LastChanged": "0001-01-01T00:00:00Z",
+      "ChildItems": [],
+      "ExtraInfo": "",
+      "StyleHint": "",
+      "Hidden": false,
+      "FullName": null,
+      "TableRight": null,
+      "FieldProperties": {}
+    },
+    {
+      "Id": 2,
+      "Name": "Prestige Account",
+      "ToolTip": "Prestige Account",
+      "Deleted": false,
+      "Rank": 2,
+      "Type": "contint",
+      "ColorBlock": 0,
+      "IconHint": "contint",
+      "Selected": false,
+      "LastChanged": "0001-01-01T00:00:00Z",
+      "ChildItems": [],
+      "ExtraInfo": "",
+      "StyleHint": "",
+      "Hidden": false,
+      "FullName": null,
+      "TableRight": null,
+      "FieldProperties": {}
+    },
+    {
+      "Id": 1,
+      "Name": "Reference Account",
+      "ToolTip": "Reference Account",
+      "Deleted": false,
+      "Rank": 1,
+      "Type": "contint",
+      "ColorBlock": 0,
+      "IconHint": "contint",
+      "Selected": false,
+      "LastChanged": "0001-01-01T00:00:00Z",
+      "ChildItems": [],
+      "ExtraInfo": "",
+      "StyleHint": "",
+      "Hidden": false,
+      "FullName": null,
+      "TableRight": null,
+      "FieldProperties": {}
+    }
+  ],
+  "Urls": [],
+  "Phones": [],
+  "Faxes": [],
+  "Description": "Notes for Hugo Enterprises",
+  "UpdatedBy": {
+    "AssociateId": 5,
+    "Name": "TY",
+    "PersonId": 5,
+    "Rank": 0,
+    "Tooltip": "",
+    "Type": "InternalAssociate",
+    "GroupIdx": 4,
+    "FullName": "Anthony Yates",
+    "FormalName": "Anthony Yates",
+    "Deleted": false,
+    "EjUserId": 2,
+    "UserName": null,
+    "ExtraFields": {
+      "x_shorttext": ""
+    },
+    "CustomFields": {
+      "x_shorttext": "",
+      "x_shorttext:org": ""
+    },
+    "TableRight": {
+      "Mask": "Select, Update",
+      "Reason": "[SR_USER_CANNOT_DELETE_SELF]"
+    },
+    "FieldProperties": {}
+  },
+  "CreatedBy": {
+    "AssociateId": 5,
+    "Name": "TY",
+    "PersonId": 5,
+    "Rank": 0,
+    "Tooltip": "",
+    "Type": "InternalAssociate",
+    "GroupIdx": 4,
+    "FullName": "Anthony Yates",
+    "FormalName": "Anthony Yates",
+    "Deleted": false,
+    "EjUserId": 2,
+    "UserName": null,
+    "ExtraFields": {
+      "x_shorttext": ""
+    },
+    "CustomFields": {
+      "x_shorttext": "",
+      "x_shorttext:org": ""
+    },
+    "TableRight": {
+      "Mask": "Select, Update",
+      "Reason": "[SR_USER_CANNOT_DELETE_SELF]"
+    },
+    "FieldProperties": {}
+  },
+  "Associate": {
+    "AssociateId": 10,
+    "Name": "BY",
+    "PersonId": 21,
+    "Rank": 0,
+    "Tooltip": "",
+    "Type": "InternalAssociate",
+    "GroupIdx": 4,
+    "FullName": "Brian Yates",
+    "FormalName": "Brian Yates",
+    "Deleted": false,
+    "EjUserId": 4,
+    "UserName": null,
+    "ExtraFields": {
+      "x_shorttext": ""
+    },
+    "CustomFields": {
+      "x_shorttext": "",
+      "x_shorttext:org": ""
+    },
+    "TableRight": {
+      "Mask": "Select, Update, Delete",
+      "Reason": ""
+    },
+    "FieldProperties": {}
+  },
+  "Business": {
+    "Id": 2,
+    "Value": "Banking/Finance",
+    "Tooltip": "",
+    "TableRight": null,
+    "FieldProperties": {}
+  },
+  "Category": {
+    "Id": 4,
+    "Value": "Business Partner",
+    "Tooltip": "",
+    "CategoryGroup": "Unknown",
+    "EnableLeadStatus": false,
+    "Rank": 4,
+    "Deleted": false,
+    "TableRight": null,
+    "FieldProperties": {}
+  },
+  "Country": {
+    "CountryId": 826,
+    "Name": "United Kingdom",
+    "CurrencyId": 36,
+    "EnglishName": "United Kingdom",
+    "TwoLetterISOCountry": "GB",
+    "ThreeLetterISOCountry": "GBR",
+    "ImageDescription": null,
+    "OrgNrText": "VAT No.:",
+    "InterAreaPrefix": "0",
+    "DialInPrefix": "44",
+    "ZipPrefix": "GB",
+    "DomainName": "GB",
+    "AddressLayoutId": 3,
+    "DomesticAddressLayoutId": 3,
+    "ForeignAddressLayoutId": 3,
+    "Rank": 67,
+    "Tooltip": "United Kingdom; Great Britain",
+    "Deleted": false,
+    "TableRight": null,
+    "FieldProperties": {}
+  },
+  "Persons": [],
+  "NoMailing": false,
+  "Kananame": "",
+  "Xstop": false,
+  "ActiveInterests": 0,
+  "GroupId": 2,
+  "ActiveStatusMonitorId": 0,
+  "SupportAssociate": null,
+  "TicketPriority": {
+    "Id": 0,
+    "Value": "",
+    "Tooltip": "Unknown",
+    "TableRight": null,
+    "FieldProperties": {}
+  },
+  "CustomerLanguage": {
+    "Id": 0,
+    "Value": "",
+    "Tooltip": "Tooltip needs implementation...",
+    "TableRight": null,
+    "FieldProperties": {}
+  },
+  "Deleted": 0,
+  "DbiAgentId": 0,
+  "DbiLastSyncronized": "0001-01-01T00:00:00Z",
+  "DbiKey": "",
+  "DbiLastModified": "0001-01-01T00:00:00Z",
+  "SupportPerson": {
+    "Position": "Marketing",
+    "PersonId": 25,
+    "Mrmrs": "",
+    "Firstname": "Coffee",
+    "Lastname": "Lover",
+    "MiddleName": "",
+    "Title": "Taster Ordinare",
+    "Description": "Notes for coffee lover...\nMore notes about this person on a new line.\n\nAnd a new line after a paragraph.",
+    "Email": "email1@email1.com",
+    "FullName": "Coffee Lover",
+    "DirectPhone": "",
+    "FormalName": "Coffee Lover",
+    "CountryId": 826,
+    "ContactId": 19,
+    "ContactName": "Hugo Enterprises",
+    "Retired": 0,
+    "Rank": 1,
+    "ActiveInterests": 0,
+    "ContactDepartment": "Mega Industry",
+    "ContactCountryId": 826,
+    "ContactOrgNr": "1231231231",
+    "FaxPhone": "",
+    "MobilePhone": "",
+    "ContactPhone": "",
+    "AssociateName": "",
+    "AssociateId": 0,
+    "UsePersonAddress": false,
+    "ContactFax": "",
+    "Kanafname": "",
+    "Kanalname": "",
+    "Post1": "",
+    "Post2": "",
+    "Post3": "",
+    "EmailName": "Email1Description",
+    "ContactFullName": "Hugo Enterprises, Mega Industry",
+    "ActiveErpLinks": 0,
+    "TicketPriorityId": 0,
+    "SupportLanguageId": 0,
+    "SupportAssociateId": 0,
+    "CategoryName": "Business Partner",
+    "PersonNumber": "10032",
+    "TableRight": {
+    },
+    "FieldProperties": {
+    }
+  },
+  "Address": {
+  },
+  "Source": 0,
+  "ActiveErpLinks": 0,
+  "BounceEmails": [],
+  "Domains": [],
+  "UtmParameters": null,
+  "UserDefinedFields": {
+  },
+  "ExtraFields": {
+    "x_hassupportagreement": "[I:0]",
+    "x_supportagreementexpiration": "[DT:01/01/0001 00:00:00.0000000]",
+    "x_sale": "[I:0]",
+    "x_sale:DisplayText": "",
+    "x_team_id": null,
+    "x_team_id:DisplayText": ""
+  },
+  "CustomFields": {
+    "x_hassupportagreement": "[I:0]",
+    "x_hassupportagreement:org": "[I:0]",
+    "x_supportagreementexpiration": "[DT:01/01/0001 00:00:00.0000000]",
+    "x_supportagreementexpiration:org": "[DT:01/01/0001 00:00:00.0000000]",
+    "x_sale": "[I:0]",
+    "x_sale:org": "[I:0]",
+    "x_sale:DisplayText": "",
+    "x_team_id": null,
+    "x_team_id:org": null,
+    "x_team_id:DisplayText": "",
+    "SuperOffice:2": "[I:3]",
+    "SuperOffice:2:org": "[I:3]",
+    "SuperOffice:3": "[DT:01/01/0001 00:00:00.0000000]",
+    "SuperOffice:3:org": "[DT:01/01/0001 00:00:00.0000000]",
+    "MyUserDefinedField1": "[I:0]",
+    "MyUserDefinedField1:org": "[I:0]",
+    "MyUserDefinedField1:DisplayText": "[SR_NO]",
+    "SuperOffice:5": "[F:0]",
+    "SuperOffice:5:org": "[F:0]",
+    "MyUserDefinedField2": "[I:9]",
+    "MyUserDefinedField2:org": "[I:9]",
+    "MyUserDefinedField2:DisplayText": "UdListItem One",
+    "MyUserDefinedField2:DisplayTooltip": "",
+    "SuperOffice:7": "[I:0]",
+    "SuperOffice:7:org": "[I:0]",
+    "SuperOffice:7:DisplayText": "",
+    "SuperOffice:7:DisplayTooltip": "",
+    "SuperOffice:8": "[DT:01/01/0001 00:00:00.0000000]",
+    "SuperOffice:8:org": "[DT:01/01/0001 00:00:00.0000000]",
+    "SuperOffice:10": "[I:0]",
+    "SuperOffice:10:org": "[I:0]",
+    "SuperOffice:10:DisplayText": "",
+    "SuperOffice:10:DisplayTooltip": "",
+    "SuperOffice:12": "[I:0]",
+    "SuperOffice:12:org": "[I:0]",
+    "SuperOffice:12:DisplayText": "",
+    "SuperOffice:12:DisplayTooltip": "",
+    "SuperOffice:13": "MyDefValue",
+    "SuperOffice:13:org": "MyDefValue",
+    "SuperOffice:14": "[I:0]",
+    "SuperOffice:14:org": "[I:0]",
+    "SuperOffice:15": "[I:0]",
+    "SuperOffice:15:org": "[I:0]",
+    "SuperOffice:16": "[I:0]",
+    "SuperOffice:16:org": "[I:0]",
+    "SuperOffice:17": "[I:0]",
+    "SuperOffice:17:org": "[I:0]",
+    "SuperOffice:18": "",
+    "SuperOffice:18:org": "",
+    "SuperOffice:19": "",
+    "SuperOffice:19:org": "",
+    "SuperOffice:20": "",
+    "SuperOffice:20:org": "",
+    "SuperOffice:21": "",
+    "SuperOffice:21:org": "",
+    "SuperOffice:22": "",
+    "SuperOffice:22:org": "",
+    "SuperOffice:23": "",
+    "SuperOffice:23:org": "",
+    "SuperOffice:24": "[I:0]",
+    "SuperOffice:24:org": "[I:0]",
+    "SuperOffice:24:DisplayText": "[SR_NO]"
+  },
+  "TableRight": {
+    "Mask": "Select, Update, Insert",
+    "Reason": "[SR_ACCESS_DBOWNER]"
+  },
+  "FieldProperties": {
+    "ContactId": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int32",
+      "FieldLength": 4
+    },
+    "Name": {
+      "FieldRight": {
+        "Mask": "Update, UIHintMandatory",
+        "Reason": "[SR_ACCESS_MANDATORY]"
+      },
+      "FieldType": "System.String",
+      "FieldLength": 219
+    },
+    "Department": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 219
+    },
+    "OrgNr": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 49
+    },
+    "Number1": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 49
+    },
+    "Number2": {
+      "FieldRight": {
+        "Mask": "Update, UIHintMandatory",
+        "Reason": "[SR_MANDATORY_FIELD_1285]"
+      },
+      "FieldType": "System.String",
+      "FieldLength": 49
+    },
+    "UpdatedDate": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.DateTime",
+      "FieldLength": 16
+    },
+    "CreatedDate": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.DateTime",
+      "FieldLength": 16
+    },
+    "Kananame": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 219
+    },
+    "GroupId": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int32",
+      "FieldLength": 4
+    },
+    "Deleted": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int16",
+      "FieldLength": 2
+    },
+    "DbiAgentId": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int32",
+      "FieldLength": 4
+    },
+    "DbiLastSyncronized": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.DateTime",
+      "FieldLength": 16
+    },
+    "DbiKey": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 255
+    },
+    "DbiLastModified": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.DateTime",
+      "FieldLength": 16
+    },
+    "Source": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int16",
+      "FieldLength": 2
+    },
+    "ActiveErpLinks": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int32",
+      "FieldLength": 4
+    },
+    "Interests": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "",
+      "FieldLength": 0
+    },
+    "UtmParameters": {
+      "FieldRight": {
+        "Mask": "None",
+        "Reason": ""
+      },
+      "FieldType": "",
+      "FieldLength": 0
+    },
+    "Description": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 4000
+    },
+    "UpdatedBy": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.Associate",
+      "FieldLength": 4
+    },
+    "CreatedBy": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.Associate",
+      "FieldLength": 4
+    },
+    "Associate": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.Associate",
+      "FieldLength": 4
+    },
+    "Business": {
+      "FieldRight": {
+        "Mask": "Update, UIHintMandatory",
+        "Reason": "[SR_ACCESS_MANDATORY]"
+      },
+      "FieldType": "SuperOffice.CRM.Services.Business",
+      "FieldLength": 4
+    },
+    "Category": {
+      "FieldRight": {
+        "Mask": "Update, UIHintMandatory",
+        "Reason": "[SR_ACCESS_MANDATORY]"
+      },
+      "FieldType": "SuperOffice.CRM.Services.Category",
+      "FieldLength": 4
+    },
+    "Country": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.Country",
+      "FieldLength": 4
+    },
+    "Persons": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "",
+      "FieldLength": 0
+    },
+    "NoMailing": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Boolean",
+      "FieldLength": 2
+    },
+    "Xstop": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Boolean",
+      "FieldLength": 2
+    },
+    "ActiveInterests": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.Int32",
+      "FieldLength": 0
+    },
+    "ActiveStatusMonitorId": {
+      "FieldRight": {
+        "Mask": "Read",
+        "Reason": ""
+      },
+      "FieldType": "System.Int32",
+      "FieldLength": 0
+    },
+    "SupportAssociate": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.Associate",
+      "FieldLength": 4
+    },
+    "TicketPriority": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.TicketPriority",
+      "FieldLength": 4
+    },
+    "CustomerLanguage": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.CustomerLanguage",
+      "FieldLength": 4
+    },
+    "SupportPerson": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.Person",
+      "FieldLength": 4
+    },
+    "Address.Zipcode": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 11
+    },
+    "Address.City": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 79
+    },
+    "Address.State": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 5
+    },
+    "Address.County": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 29
+    },
+    "Address.Address1": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 79
+    },
+    "Address.Address2": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 79
+    },
+    "Address.Address3": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "System.String",
+      "FieldLength": 79
+    },
+    "Address": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "",
+      "FieldLength": 0
+    },
+    "BounceEmails": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "",
+      "FieldLength": 0
+    },
+    "Domains": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "",
+      "FieldLength": 0
+    },
+    "UserDefinedFields.SuperOffice:2": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:2": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:3": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Date",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:3": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Date",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:4": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Checkbox",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:4": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Checkbox",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:5": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Decimal",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:5": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Decimal",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:6": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:6": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:7": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:7": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:8": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "UnlimitedDate",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:8": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "UnlimitedDate",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:10": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:10": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:12": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:12": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "List",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:13": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 25
+    },
+    "CustomFields.SuperOffice:13": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 25
+    },
+    "UserDefinedFields.SuperOffice:14": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:14": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:15": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:15": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:16": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:16": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:17": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:17": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Number",
+      "FieldLength": -1
+    },
+    "UserDefinedFields.SuperOffice:18": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "CustomFields.SuperOffice:18": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "UserDefinedFields.SuperOffice:19": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "CustomFields.SuperOffice:19": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "UserDefinedFields.SuperOffice:20": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "CustomFields.SuperOffice:20": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "UserDefinedFields.SuperOffice:21": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "CustomFields.SuperOffice:21": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "UserDefinedFields.SuperOffice:22": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "CustomFields.SuperOffice:22": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "UserDefinedFields.SuperOffice:23": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "CustomFields.SuperOffice:23": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "ShortText",
+      "FieldLength": 20
+    },
+    "UserDefinedFields.SuperOffice:24": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Checkbox",
+      "FieldLength": -1
+    },
+    "CustomFields.SuperOffice:24": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "Checkbox",
+      "FieldLength": -1
+    },
+    "CustomFields.x_hassupportagreement": {
+      "FieldRight": {
+        "Mask": "Update, Unused4",
+        "Reason": ""
+      },
+      "FieldType": "Checkbox",
+      "FieldLength": -1
+    },
+    "CustomFields.x_supportagreementexpiration": {
+      "FieldRight": {
+        "Mask": "Update, Unused4",
+        "Reason": ""
+      },
+      "FieldType": "Date",
+      "FieldLength": -1
+    },
+    "CustomFields.x_sale": {
+      "FieldRight": {
+        "Mask": "Update, Unused4",
+        "Reason": ""
+      },
+      "FieldType": "RelationTo",
+      "FieldLength": -1
+    },
+    "CustomFields.x_team_id": {
+      "FieldRight": {
+        "Mask": "Update, Unused4",
+        "Reason": ""
+      },
+      "FieldType": "RelationTo",
+      "FieldLength": -1
+    },
+    "Emails": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.EntityElement[]",
+      "FieldLength": 0
+    },
+    "Urls": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.EntityElement[]",
+      "FieldLength": 0
+    },
+    "Phones": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.EntityElement[]",
+      "FieldLength": 0
+    },
+    "Faxes": {
+      "FieldRight": {
+        "Mask": "Update",
+        "Reason": ""
+      },
+      "FieldType": "SuperOffice.CRM.Services.EntityElement[]",
+      "FieldLength": 0
+    }
+  }
+}

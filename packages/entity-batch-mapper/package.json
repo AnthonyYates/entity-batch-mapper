@@ -1,0 +1,23 @@
+{
+  "name": "@superoffice/entity-batch-mapper",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Maps SuperOffice entities into insert and upsert table batches.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "src/index.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/**/*.test.js"
+  },
+  "peerDependencies": {
+    "@superoffice/webapi": ">=10.2.1 <11"
+  },
+  "devDependencies": {
+    "@superoffice/webapi": "file:../../../../FileSet/ApiServices/Clients/TypeScript/superoffice.webapi"
+  }
+}
