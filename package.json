@@ -1,18 +1,71 @@
 {
-  "name": "entity-to-tables-workspace",
-  "private": true,
-  "devDependencies": {
-    "@types/node": "^22.10.1",
-    "typescript": "^5.5.4"
+  "name": "@anthonyyates/entity-batch-mapper",
+  "version": "0.1.0",
+  "description": "Maps SuperOffice entities into insert and upsert table batches.",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "examples/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "preview": "npm run preview --workspace=@superoffice/entity-batch-mapper-preview --"
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/**/*.test.js",
+    "build:examples": "npm run build --workspaces --if-present",
+    "typecheck:examples": "npm run typecheck --workspaces --if-present",
+    "preview": "npm run build && npm run preview --workspace=entity-batch-mapper-preview --",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test"
+  },
+  "keywords": [
+    "superoffice",
+    "crm",
+    "entity",
+    "batch",
+    "mapper",
+    "insert",
+    "upsert",
+    "mass-operation"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Anthony Yates",
+    "url": "https://github.com/anthonyyates"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anthonyyates/entity-batch-mapper.git"
+  },
+  "homepage": "https://github.com/anthonyyates/entity-batch-mapper#readme",
+  "bugs": {
+    "url": "https://github.com/anthonyyates/entity-batch-mapper/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@superoffice/webapi": ">=10.2.1 <11"
+  },
+  "devDependencies": {
+    "@superoffice/webapi": "^10.5.5",
+    "@types/node": "^22.10.1",
+    "typescript": "^5.5.4"
   }
 }

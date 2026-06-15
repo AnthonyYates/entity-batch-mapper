@@ -1,0 +1,18 @@
+{
+  "name": "entity-batch-mapper-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CLI preview app for generated entity batch output.",
+  "type": "module",
+  "main": "dist/preview.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "node dist/preview.js"
+  },
+  "dependencies": {
+    "@anthonyyates/entity-batch-mapper": "file:../..",
+    "entity-batch-mapper-test-data": "file:../test-data",
+    "@superoffice/webapi": "^10.5.5"
+  }
+}

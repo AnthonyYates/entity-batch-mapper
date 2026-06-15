@@ -1,7 +1,7 @@
 {
-  "name": "@superoffice/entity-batch-mapper-test-data",
+  "name": "entity-batch-mapper-test-data",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "description": "Fixtures and sample entities for entity batch mapper tests and previewing.",
   "type": "module",
   "main": "dist/index.js",
@@ -15,6 +15,6 @@
     "test": "npm run build && node --test tests/**/*.test.js"
   },
   "dependencies": {
-    "@superoffice/entity-batch-mapper": "file:../entity-batch-mapper"
+    "@anthonyyates/entity-batch-mapper": "file:../.."
   }
 }

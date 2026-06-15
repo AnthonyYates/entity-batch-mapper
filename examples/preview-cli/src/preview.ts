@@ -1,5 +1,5 @@
-import { createDefaultMapper } from "@superoffice/entity-batch-mapper";
-import { createAllEntityExamples, createSampleEntities } from "@superoffice/entity-batch-mapper-test-data";
+import { createDefaultMapper } from "@anthonyyates/entity-batch-mapper";
+import { createAllEntityExamples, createSampleEntities } from "entity-batch-mapper-test-data";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 

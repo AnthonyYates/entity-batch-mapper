@@ -1,6 +1,6 @@
 # Entity Batch Mapper Preview
 
-CLI preview app for `@superoffice/entity-batch-mapper`.
+CLI preview app for `entity-batch-mapper`.
 
 It can:
 
@@ -19,7 +19,7 @@ It can:
 From the workspace root:
 
 ```bash
-cd /Users/tony/SuperOffice/CodeProjects/EntityToTables
+cd entity-batch-mapper
 npm install
 npm run build
 ```
@@ -30,10 +30,10 @@ Run preview from workspace root:
 npm run preview -- --help
 ```
 
-Or run directly from the app folder:
+Or run directly from the example folder:
 
 ```bash
-cd apps/entity-batch-mapper-preview
+cd examples/preview-cli
 npm run build
 npm run preview -- --help
 ```
@@ -154,6 +154,6 @@ Each `insert`/`upsert` section may contain:
 
 ## Notes
 
-- `--source generated` uses sample data from `@superoffice/entity-batch-mapper-test-data`.
+- `--source generated` uses sample data from `entity-batch-mapper-test-data`.
 - `--source webapi` loads entities through SuperOffice WebApi agent methods.
 - `associate` WebApi loading uses `getAssociateAsync` and increments from `--associate-id` for `--count > 1`.
