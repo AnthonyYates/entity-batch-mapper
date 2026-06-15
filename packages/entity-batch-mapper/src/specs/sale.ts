@@ -1,7 +1,9 @@
 import type { SaleEntity } from "@superoffice/webapi";
 import { childOf, defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { columnsToNames } from "../types.js";
 import { pickExtraFields, pickUdefFields } from "./shared/customFields.js";
+import { saleColumns } from "./shared/sale-columns.js";
 
 export function createSaleEntitySpec(): EntityBatchMapperSpec<SaleEntity> {
   return defineEntitySpec<SaleEntity>({
@@ -10,19 +12,9 @@ export function createSaleEntitySpec(): EntityBatchMapperSpec<SaleEntity> {
     physicalTableName: "sale",
     tableKind: "built-in",
     primaryKeyColumn: "sale_id",
-    columns: [
-      "sale_id",
-      "heading",
-      "associate_id",
-      "contact_id",
-      "person_id",
-      "project_id",
-      "status",
-      "saledate",
-      "amount",
-      "probability",
-    ],
+    columns: saleColumns,
     dynamicColumnPrefixes: ["x_"],
+    includeUdefColumns: true,
     keys: ["sale_id"],
     extractRows: (entity) => [{
       sale_id: entity.saleId ?? 0,
@@ -36,28 +28,8 @@ export function createSaleEntitySpec(): EntityBatchMapperSpec<SaleEntity> {
       amount: entity.amount ?? 0,
       probability: entity.probability ?? 0,
       ...pickExtraFields(entity.customFields),
+      ...pickUdefFields(entity.customFields, columnsToNames(saleColumns)),
     }],
-    children: [
-      childOf("customFields", {
-        entityType: "sale.udef-small",
-        tableName: "sale.udef-small",
-        physicalTableName: "udsalesmall",
-        tableKind: "udef-small",
-        columns: ["sale_id"],
-        dynamicColumnPrefixes: [""],
-        keys: ["sale_id"],
-        extractRows: (value, entity) => {
-          const udef = pickUdefFields(value);
-          if (Object.keys(udef).length === 0) {
-            return [];
-          }
-
-          return [{
-            sale_id: entity.saleId ?? 0,
-            ...udef,
-          }];
-        },
-      }),
-    ],
+    children: [],
   });
 }

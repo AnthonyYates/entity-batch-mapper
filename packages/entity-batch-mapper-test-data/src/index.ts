@@ -20,7 +20,7 @@ export type RootEntityType = typeof ROOT_ENTITY_TYPES[number];
 
 function createContactSample(index: number): Record<string, unknown> {
   return {
-    contactId: 0,
+    contactId: 2,
     name: `Company ${index + 1}`,
     country: { countryId: 220 - index },
     business: { id: (index % 6) + 1 },

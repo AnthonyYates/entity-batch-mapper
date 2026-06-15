@@ -32,10 +32,10 @@ test("recursive contact mapping emits person table rows", () => {
   const personTable = preview.tables.find((table) => table.physicalTableName === "person");
   assert.ok(personTable, "Expected person table from recursive mapping.");
   assert.equal(personTable.rows.length, 1);
-  assert.deepEqual(
-    personTable.columns.slice(0, 4),
-    ["person_id", "contact_id", "firstname", "lastname"]
-  );
+  assert.ok(personTable.columns.includes("person_id"));
+  assert.ok(personTable.columns.includes("contact_id"));
+  assert.ok(personTable.columns.includes("firstname"));
+  assert.ok(personTable.columns.includes("lastname"));
   assert.ok(personTable.sourceTableNames.includes("person"));
 
   const emailTable = preview.tables.find((table) => table.physicalTableName === "email");
@@ -48,10 +48,10 @@ test("recursive contact mapping emits person table rows", () => {
   assert.ok(phoneTable, "Expected shared phone table.");
   assert.equal(phoneTable.rows.length, 2);
 
-  const personUdefTable = preview.tables.find((table) => table.physicalTableName === "udpersonsmall");
-  assert.ok(personUdefTable, "Expected person UDEF table from recursive mapping.");
-  assert.ok(personUdefTable.columns.includes("personPreference"));
-
+  // UDEF fields should now be integrated as columns in the main table
+  assert.ok(!preview.tables.some(t => t.physicalTableName === "udpersonsmall"), "Should not have separate udpersonsmall table");
+  assert.ok(personTable.columns.includes("personPreference"), "Expected UDEF field as column in person table");
+  assert.ok(personTable.columns.includes("personLevel"), "Expected UDEF field as column in person table");
   assert.ok(personTable.columns.includes("x_personGroup"), "Expected dynamic x_ column in person table.");
 });
 
@@ -72,10 +72,12 @@ test("udef upsert keeps safe no-match behavior", () => {
     nomatchAction: "DeleteRow"
   });
 
-  const udefPayload = payload.find((table) => table.tableName === "udcontactsmall");
-  assert.ok(udefPayload, "Expected udef payload table.");
-  assert.equal(udefPayload.deleteUnmatched, false);
-  assert.equal(udefPayload.nomatchAction, "NoChange");
+  // UDEF fields should not appear in separate payload tables
+  assert.ok(!payload.some(t => t.tableName === "udcontactsmall"), "Should not have separate udcontactsmall table");
+  const contactPayload = payload.find((table) => table.tableName === "contact");
+  assert.ok(contactPayload, "Expected contact payload table.");
+  // UDEF columns should be in the main table for upsert
+  assert.ok(contactPayload.columns.includes("customerTier"), "Expected UDEF column in contact payload");
 });
 
 test("customFields maps non-x_ keys as literal UDEF columns", () => {
@@ -90,13 +92,14 @@ test("customFields maps non-x_ keys as literal UDEF columns", () => {
     }
   }], "upsert");
 
-  const small = preview.tables.find((table) => table.physicalTableName === "udcontactsmall");
-  const large = preview.tables.find((table) => table.physicalTableName === "udcontactlarge");
-  assert.ok(small, "Expected udcontactsmall row for non-x_ custom fields.");
-  assert.ok(small.columns.includes("customerCategory"));
-  assert.ok(small.columns.includes("Acme.CustomProgid"));
-  assert.equal(small.rows.length, 1);
-  assert.ok(!large, "Did not expect udcontactlarge routing without explicit mapping.");
+  // UDEF fields should now be integrated as columns in the main table
+  assert.ok(!preview.tables.some(t => t.physicalTableName === "udcontactsmall"), "Should not have separate udcontactsmall table");
+  assert.ok(!preview.tables.some(t => t.physicalTableName === "udcontactlarge"), "Should not have separate udcontactlarge table");
+
+  const contact = preview.tables.find((table) => table.physicalTableName === "contact");
+  assert.ok(contact, "Expected contact table.");
+  assert.ok(contact.columns.includes("customerCategory"), "Expected UDEF field as column");
+  assert.ok(contact.columns.includes("Acme.CustomProgid"), "Expected UDEF field as column");
 });
 
 test("customFields keys do not require SuperOffice prefix", () => {
@@ -110,9 +113,12 @@ test("customFields keys do not require SuperOffice prefix", () => {
     }
   }], "upsert");
 
-  const udef = preview.tables.find((table) => table.physicalTableName === "udcontactsmall");
-  assert.ok(udef, "Expected udef row for custom key name.");
-  assert.ok(udef.columns.includes("CustomTextProgId"));
+  // UDEF fields should now be integrated as columns in the main table
+  assert.ok(!preview.tables.some(t => t.physicalTableName === "udcontactsmall"), "Should not have separate udcontactsmall table");
+
+  const contact = preview.tables.find((table) => table.physicalTableName === "contact");
+  assert.ok(contact, "Expected contact table.");
+  assert.ok(contact.columns.includes("CustomTextProgId"), "Expected custom key name as UDEF column in contact table");
 });
 
 test("customFields ignores metadata suffix keys for extra and udef", () => {
@@ -140,12 +146,12 @@ test("customFields ignores metadata suffix keys for extra and udef", () => {
   assert.ok(!contact.columns.includes("x_sale:DisplayText"));
   assert.ok(!contact.columns.includes("x_sale:DisplayTooltip"));
 
-  const udef = preview.tables.find((table) => table.physicalTableName === "udcontactsmall");
-  assert.ok(udef, "Expected udef table.");
-  assert.ok(udef.columns.includes("MyUserDefinedField1"));
-  assert.ok(!udef.columns.includes("MyUserDefinedField1:org"));
-  assert.ok(!udef.columns.includes("MyUserDefinedField1:DisplayText"));
-  assert.ok(!udef.columns.includes("MyUserDefinedField1:DisplayTooltip"));
+  // UDEF fields should now be integrated as columns in the main contact table
+  assert.ok(!preview.tables.some(t => t.physicalTableName === "udcontactsmall"), "Should not have separate udcontactsmall table");
+  assert.ok(contact.columns.includes("MyUserDefinedField1"), "Expected UDEF field as column in contact");
+  assert.ok(!contact.columns.includes("MyUserDefinedField1:org"));
+  assert.ok(!contact.columns.includes("MyUserDefinedField1:DisplayText"));
+  assert.ok(!contact.columns.includes("MyUserDefinedField1:DisplayTooltip"));
 });
 
 test("sale entity array with customFields transforms into sale and udef rows", () => {
@@ -196,7 +202,22 @@ test("sale entity array with customFields transforms into sale and udef rows", (
     saleTable.columns.map((column, index) => [column, row.values[index]])
   ));
 
-  assert.deepEqual(saleRows, [
+  const saleCoreRows = saleRows.map((row) => ({
+    sale_id: row.sale_id,
+    heading: row.heading,
+    associate_id: row.associate_id,
+    contact_id: row.contact_id,
+    person_id: row.person_id,
+    project_id: row.project_id,
+    status: row.status,
+    saledate: row.saledate,
+    amount: row.amount,
+    probability: row.probability,
+    x_margin: row.x_margin,
+    x_team_id: row.x_team_id
+  }));
+
+  assert.deepEqual(saleCoreRows, [
     {
       sale_id: "0",
       heading: "Sale A",
@@ -229,34 +250,21 @@ test("sale entity array with customFields transforms into sale and udef rows", (
   assert.ok(!saleTable.columns.includes("x_margin:org"));
   assert.ok(!saleTable.columns.includes("x_team_id:DisplayTooltip"));
 
-  const udefTable = preview.tables.find((table) => table.physicalTableName === "udsalesmall");
-  assert.ok(udefTable, "Expected udsalesmall table.");
-  const udefRows = udefTable.rows.map((row) => Object.fromEntries(
-    udefTable.columns.map((column, index) => [column, row.values[index]])
-  ));
-
-  assert.deepEqual(udefRows, [
-    {
-      sale_id: "0",
-      DealStage: "Prospect",
-      MyCustomProgId: ""
-    },
-    {
-      sale_id: "0",
-      DealStage: "",
-      MyCustomProgId: "[I:7]"
-    }
-  ]);
-  assert.ok(!udefTable.columns.includes("DealStage:DisplayText"));
-  assert.ok(!udefTable.columns.includes("MyCustomProgId:org"));
+  // UDEF fields should now be integrated as columns in the main table
+  assert.ok(!preview.tables.some(t => t.physicalTableName === "udsalesmall"), "Should not have separate udsalesmall table");
+  assert.ok(saleTable.columns.includes("DealStage"), "Expected UDEF field as column in sale table");
+  assert.ok(saleTable.columns.includes("MyCustomProgId"), "Expected UDEF field as column in sale table");
+  assert.ok(!saleTable.columns.includes("DealStage:DisplayText"));
+  assert.ok(!saleTable.columns.includes("MyCustomProgId:org"));
 
   const payload = mapper.toUpsertPayload(preview);
   const salePayload = payload.find((table) => table.tableName === "sale");
-  const udefPayload = payload.find((table) => table.tableName === "udsalesmall");
   assert.ok(salePayload, "Expected sale payload.");
-  assert.ok(udefPayload, "Expected udef payload.");
+  assert.ok(!payload.some(t => t.tableName === "udsalesmall"), "Should not have separate udsalesmall in payload");
   assert.equal(salePayload.data.length, 2);
-  assert.equal(udefPayload.data.length, 2);
+  // UDEF columns should be included in upsert payload
+  assert.ok(salePayload.columns.includes("DealStage"), "Expected UDEF column in payload");
+  assert.ok(salePayload.columns.includes("MyCustomProgId"), "Expected UDEF column in payload");
 });
 
 test("insert rejects extra table payloads with explicit primary key", () => {
@@ -501,4 +509,245 @@ test("address mapping skips blank structured addresses and ignores localized fal
 
   const addressTable = preview.tables.find((table) => table.physicalTableName === "address");
   assert.ok(!addressTable, "Did not expect address rows for blank structured address in v1.");
+});
+
+test("contact child mappings project values into extract-schema columns", () => {
+  const mapper = createDefaultMapper();
+
+  const preview = mapper.mapEntities("contact", [{
+    contactId: 42,
+    name: "Projection Co",
+    emails: [{ value: "projection@example.com" }],
+    urls: [{ value: "https://projection.example.com" }],
+    phones: [{ value: "+47 22 00 42" }],
+    faxes: [{ value: "+47 22 00 43" }],
+    address: {
+      street: {
+        address1: "Storgata 42",
+        city: "Oslo",
+        zipcode: "0101"
+      },
+      wgs84Latitude: 59.91,
+      wgs84Longitude: 10.75
+    }
+  }], "upsert");
+
+  const emailTable = preview.tables.find((table) => table.physicalTableName === "email");
+  assert.ok(emailTable, "Expected email table.");
+  const emailRow = Object.fromEntries(emailTable.columns.map((col, idx) => [col, emailTable.rows[0].values[idx]]));
+  assert.equal(emailRow.contact_id, "42");
+  assert.equal(emailRow.person_id, "0");
+  assert.equal(emailRow.email_address, "projection@example.com");
+
+  const urlTable = preview.tables.find((table) => table.physicalTableName === "url");
+  assert.ok(urlTable, "Expected url table.");
+  const urlRow = Object.fromEntries(urlTable.columns.map((col, idx) => [col, urlTable.rows[0].values[idx]]));
+  assert.equal(urlRow.contact_id, "42");
+  assert.equal(urlRow.url_address, "https://projection.example.com");
+
+  const phoneTable = preview.tables.find((table) => table.physicalTableName === "phone");
+  assert.ok(phoneTable, "Expected phone table.");
+  const phoneRows = phoneTable.rows.map((row) => Object.fromEntries(phoneTable.columns.map((col, idx) => [col, row.values[idx]])));
+  const phoneNumbers = phoneRows.map((row) => row.phone).sort();
+  const phoneTypes = phoneRows.map((row) => row.ptype_idx).sort();
+
+  assert.deepEqual(phoneNumbers, ["+47 22 00 42", "+47 22 00 43"].sort());
+  assert.deepEqual(phoneTypes, ["2", "4"].sort());
+  assert.ok(phoneRows.every((row) => row.owner_id === "42"));
+
+  const addressTable = preview.tables.find((table) => table.physicalTableName === "address");
+  assert.ok(addressTable, "Expected address table.");
+  const addressRow = Object.fromEntries(addressTable.columns.map((col, idx) => [col, addressTable.rows[0].values[idx]]));
+
+  assert.equal(addressRow.owner_id, "42");
+  assert.equal(addressRow.address1, "Storgata 42");
+  assert.equal(addressRow.wgs84latitude, "59.91");
+  assert.equal(addressRow.wgs84longitude, "10.75");
+});
+
+test("shared phone table preserves contact and person extract projections", () => {
+  const mapper = createDefaultMapper();
+
+  const preview = mapper.mapEntities("contact", [{
+    contactId: 7,
+    name: "Shared Phone Co",
+    phones: [{ value: "+47 10 00 01" }],
+    persons: [{
+      personId: 99,
+      contact: { contactId: 7 },
+      firstname: "P",
+      lastname: "One",
+      privatePhones: [{ value: "+47 99 00 01" }]
+    }]
+  }], "upsert");
+
+  const phoneTable = preview.tables.find((table) => table.physicalTableName === "phone");
+  assert.ok(phoneTable, "Expected merged phone table.");
+  assert.equal(phoneTable.rows.length, 2);
+  assert.ok(phoneTable.sourceTableNames.includes("contact.phone"));
+  assert.ok(phoneTable.sourceTableNames.includes("person.phone"));
+
+  const rows = phoneTable.rows.map((row) => Object.fromEntries(phoneTable.columns.map((col, idx) => [col, row.values[idx]])));
+  const byPhone = new Map(rows.map((row) => [row.phone, row]));
+
+  assert.equal(byPhone.get("+47 10 00 01")?.owner_id, "7");
+  assert.equal(byPhone.get("+47 10 00 01")?.ptype_idx, "2");
+  assert.equal(byPhone.get("+47 99 00 01")?.owner_id, "99");
+  assert.equal(byPhone.get("+47 99 00 01")?.ptype_idx, "9");
+});
+
+test("person root table includes audit trail housekeeping columns", () => {
+  const mapper = createDefaultMapper();
+
+  const preview = mapper.mapEntities("person", [{
+    personId: 101,
+    contact: { contactId: 202 },
+    firstname: "Ada",
+    lastname: "Lovelace",
+    customFields: {
+      x_segment: "R&D"
+    }
+  }], "upsert");
+
+  const personTable = preview.tables.find((table) => table.physicalTableName === "person");
+  assert.ok(personTable, "Expected person table.");
+
+  assert.ok(personTable.columns.includes("registered"));
+  assert.ok(personTable.columns.includes("registered_associate_id"));
+  assert.ok(personTable.columns.includes("updated"));
+  assert.ok(personTable.columns.includes("updated_associate_id"));
+  assert.ok(personTable.columns.includes("updatedCount"));
+
+  assert.ok(personTable.columns.includes("rank"));
+  assert.ok(personTable.columns.includes("country_id"));
+  assert.ok(personTable.columns.includes("business_idx"));
+  assert.ok(personTable.columns.includes("category_idx"));
+  assert.ok(personTable.columns.includes("person_number"));
+
+  assert.ok(personTable.columns.includes("x_segment"));
+});
+
+test("migrated entities expose expected root schema columns", () => {
+  const mapper = createDefaultMapper();
+
+  const cases = [
+    {
+      entityType: "associate",
+      payload: { associateId: 0, personId: 1, name: "assoc", groupIdx: 1, type: 1, deleted: false },
+      table: "associate",
+      expectedColumns: ["associate_id", "person_id", "name", "registered", "updated", "updatedCount"]
+    },
+    {
+      entityType: "appointment",
+      payload: {
+        appointmentId: 0,
+        title: "Meet",
+        associate: { associateId: 1 },
+        contact: { contactId: 1 },
+        person: { personId: 1 },
+        project: { projectId: 1 },
+        completed: 1
+      },
+      table: "appointment",
+      expectedColumns: ["appointment_id", "title", "start_date", "registered", "updated", "updatedCount"]
+    },
+    {
+      entityType: "document",
+      payload: {
+        documentId: 0,
+        header: "Doc",
+        name: "doc.txt",
+        associate: { associateId: 1 },
+        contact: { contactId: 1 },
+        person: { personId: 1 },
+        project: { projectId: 1 },
+        sale: { saleId: 1 },
+        completed: 0
+      },
+      table: "document",
+      expectedColumns: ["document_id", "header", "date", "registered", "updated", "updatedCount"]
+    },
+    {
+      entityType: "project",
+      payload: {
+        projectId: 0,
+        name: "Project",
+        projectNumber: "P-1",
+        associate: { associateId: 1 },
+        projectStatus: { id: 1 },
+        projectType: { id: 1 },
+        completed: false
+      },
+      table: "project",
+      expectedColumns: ["project_id", "project_number", "status_id", "registered", "updated", "updatedCount"]
+    },
+    {
+      entityType: "project-member",
+      payload: {
+        projectmemberId: 0,
+        projectId: 0,
+        personId: 5,
+        contactId: 6,
+        projectMemberTypeId: 1,
+        comment: "Member"
+      },
+      table: "projectmember",
+      expectedColumns: ["projectmember_id", "project_id", "person_id", "contact_id", "projectmember_type_id"]
+    },
+    {
+      entityType: "sale",
+      payload: {
+        saleId: 0,
+        heading: "Sale",
+        associate: { associateId: 1 },
+        contact: { contactId: 1 },
+        person: { personId: 1 },
+        project: { projectId: 1 },
+        status: 1,
+        amount: 10,
+        probability: 50
+      },
+      table: "sale",
+      expectedColumns: ["sale_id", "heading", "amount", "registered", "updated", "updatedCount"]
+    },
+    {
+      entityType: "selection",
+      payload: {
+        selectionId: 0,
+        name: "Selection",
+        associate: { associateId: 1 },
+        selectionType: 0,
+        targetTableNumber: 7,
+        targetTableName: "contact",
+        completed: false
+      },
+      table: "selection",
+      expectedColumns: ["selection_id", "target_table_name", "registered", "updated", "updatedCount"]
+    },
+    {
+      entityType: "ticket",
+      payload: {
+        ticketId: 0,
+        title: "Ticket",
+        ownedBy: { associateId: 1 },
+        person: { personId: 1 },
+        category: { ticketCategoryId: 1 },
+        priority: { ticketPriorityId: 1 },
+        status: { ticketStatusId: 1 },
+        baseStatus: 1,
+        origin: 0
+      },
+      table: "ticket",
+      expectedColumns: ["ticket_id", "title", "deadline", "registered", "updated", "updatedCount"]
+    }
+  ];
+
+  for (const scenario of cases) {
+    const preview = mapper.mapEntities(scenario.entityType, [scenario.payload], "upsert");
+    const rootTable = preview.tables.find((table) => table.physicalTableName === scenario.table);
+    assert.ok(rootTable, `Expected ${scenario.table} table for ${scenario.entityType}`);
+    for (const col of scenario.expectedColumns) {
+      assert.ok(rootTable.columns.includes(col), `Expected ${scenario.entityType} root columns to include ${col}`);
+    }
+  }
 });

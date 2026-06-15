@@ -6,7 +6,8 @@ import {
   MassUpsertPayload,
   OperationMode,
   TableBatchPreview,
-  UpsertPayloadOptions
+  UpsertPayloadOptions,
+  columnsToNames
 } from "./types.js";
 
 function encodeValue(value: unknown): string {
@@ -30,7 +31,13 @@ function projectRow(columns: string[], row: Record<string, unknown>): string[] {
 }
 
 function mergeTables(target: TableBatchPreview, incoming: TableBatchPreview): void {
-  if (target.columns.join("|") !== incoming.columns.join("|")) {
+  const targetColumns = new Set(target.columns);
+  const incomingColumns = new Set(incoming.columns);
+  const sameColumnSet =
+    targetColumns.size === incomingColumns.size &&
+    [...targetColumns].every((column) => incomingColumns.has(column));
+
+  if (!sameColumnSet) {
     throw new Error(`Conflicting column definitions for physical table '${target.physicalTableName}'.`);
   }
 
@@ -40,47 +47,71 @@ function mergeTables(target: TableBatchPreview, incoming: TableBatchPreview): vo
     }
   }
 
-  target.rows.push(...incoming.rows);
+  // Re-project incoming rows onto the target column order in case the two
+  // sources resolved the same column set in a different order.
+  if (target.columns.join("|") === incoming.columns.join("|")) {
+    target.rows.push(...incoming.rows);
+    return;
+  }
+
+  const incomingIndexByColumn = new Map(incoming.columns.map((column, index) => [column, index]));
+  for (const row of incoming.rows) {
+    const reordered = target.columns.map((column) => {
+      const index = incomingIndexByColumn.get(column);
+      return index === undefined ? "" : row.values[index]!;
+    });
+    target.rows.push({ ...row, values: reordered });
+  }
 }
 
 function tableStorageKey(table: TableBatchPreview): string {
   return table.physicalTableName;
 }
 
+interface ResolvedColumns {
+  columns: string[];
+  udefColumns: string[];
+}
+
 function resolveColumns(
   baseColumns: string[],
   rows: Record<string, unknown>[],
   dynamicPrefixes: string[] | undefined,
-): string[] {
-  if (!dynamicPrefixes || dynamicPrefixes.length === 0) {
-    return baseColumns;
-  }
+  includeUdef: boolean,
+): ResolvedColumns {
+  const base = new Set(baseColumns);
+  const prefixes = dynamicPrefixes ?? [];
+  const extraColumns = new Set<string>();
+  const udefColumns = new Set<string>();
 
-  const seen = new Set(baseColumns);
-  const dynamicColumns = new Set<string>();
+  if (prefixes.length === 0 && !includeUdef) {
+    return { columns: baseColumns, udefColumns: [] };
+  }
 
   for (const row of rows) {
     for (const column of Object.keys(row)) {
-      if (seen.has(column)) {
+      if (base.has(column) || extraColumns.has(column) || udefColumns.has(column)) {
         continue;
       }
 
-      if (!dynamicPrefixes.some((prefix) => column.startsWith(prefix))) {
-        continue;
+      const matchedPrefix = prefixes.some((prefix) => prefix.length > 0 && column.startsWith(prefix));
+      if (matchedPrefix) {
+        extraColumns.add(column);
+      } else if (includeUdef) {
+        udefColumns.add(column);
       }
-
-      dynamicColumns.add(column);
     }
   }
 
-  if (dynamicColumns.size === 0) {
-    return baseColumns;
+  if (extraColumns.size === 0 && udefColumns.size === 0) {
+    return { columns: baseColumns, udefColumns: [] };
   }
 
-  return [
-    ...baseColumns,
-    ...Array.from(dynamicColumns).sort((left, right) => left.localeCompare(right)),
-  ];
+  const dynamicSorted = [...extraColumns, ...udefColumns].sort((left, right) => left.localeCompare(right));
+  return {
+    columns: [...baseColumns, ...dynamicSorted],
+    udefColumns: [...udefColumns].sort((left, right) => left.localeCompare(right)),
+  };
 }
 
 export class EntityBatchMapper {
@@ -88,8 +119,39 @@ export class EntityBatchMapper {
   private nextExecutionOrder = 0;
 
   register<TEntity>(spec: EntityBatchMapperSpec<TEntity>): this {
+    this.validateSpec(spec);
     this.specs.set(spec.entityType, spec as EntityBatchMapperSpec<unknown>);
     return this;
+  }
+
+  private validateSpec<TEntity>(spec: EntityBatchMapperSpec<TEntity>): void {
+    if (!spec.entityType) {
+      throw new Error("Entity spec requires a non-empty entityType.");
+    }
+
+    if (this.specs.has(spec.entityType)) {
+      throw new Error(`Entity type '${spec.entityType}' is already registered.`);
+    }
+
+    const baseColumns = new Set(columnsToNames(spec.columns));
+    for (const key of spec.keys ?? []) {
+      if (!baseColumns.has(key)) {
+        throw new Error(
+          `Entity spec '${spec.entityType}' declares key column '${key}' that is not present in its columns.`
+        );
+      }
+    }
+
+    for (const child of spec.children ?? []) {
+      const childColumns = new Set(columnsToNames(child.columns));
+      for (const key of child.keys ?? []) {
+        if (!childColumns.has(key)) {
+          throw new Error(
+            `Child projection '${child.tableName}' on '${spec.entityType}' declares key column '${key}' that is not present in its columns.`
+          );
+        }
+      }
+    }
   }
 
   mapEntity<TEntity>(entityType: string, entity: TEntity, operation: OperationMode = "insert"): EntityBatchPreview {
@@ -130,10 +192,28 @@ export class EntityBatchMapper {
       this.validateTableShape(table);
       this.validateInsertRules(table);
 
+      // UDEF columns are excluded from insert payloads; base and extra columns remain.
+      const udefColumns = new Set(table.udefColumns);
+
+      const columnIndices: number[] = [];
+      const filteredColumns: string[] = [];
+
+      for (let i = 0; i < table.columns.length; i++) {
+        const col = table.columns[i]!;
+        if (!udefColumns.has(col)) {
+          columnIndices.push(i);
+          filteredColumns.push(col);
+        }
+      }
+
+      const filteredData = table.rows.map((row) => {
+        return columnIndices.map((index) => row.values[index]!);
+      });
+
       return {
         tableName: table.physicalTableName,
-        columns: table.columns,
-        data: table.rows.map((row) => row.values)
+        columns: filteredColumns,
+        data: filteredData
       };
     });
   }
@@ -148,14 +228,12 @@ export class EntityBatchMapper {
       this.validateTableShape(table);
       this.validateUpsertRules(table);
 
-      const isUdefTable = table.tableKind === "udef-small" || table.tableKind === "udef-large";
-
       return {
         tableName: table.physicalTableName,
         columns: table.columns,
         keys: table.keys,
-        deleteUnmatched: isUdefTable ? false : defaultDeleteUnmatched,
-        nomatchAction: isUdefTable ? "NoChange" : defaultNomatchAction,
+        deleteUnmatched: defaultDeleteUnmatched,
+        nomatchAction: defaultNomatchAction,
         data: table.rows.map((row) => row.values)
       };
     });
@@ -187,13 +265,6 @@ export class EntityBatchMapper {
     if (table.keys.length === 0) {
       throw new Error(`Upsert payload for table '${table.physicalTableName}' requires at least one key column.`);
     }
-
-    const isUdefTable = table.tableKind === "udef-small" || table.tableKind === "udef-large";
-    if (isUdefTable && table.keys.length !== 1) {
-      // Keep v1 strict for safer defaults: owner key only.
-      throw new Error(`UDEF upsert for table '${table.physicalTableName}' expects exactly one owner key column in v1.`);
-    }
-
   }
 
   private mapSpecRecursive(
@@ -204,15 +275,18 @@ export class EntityBatchMapper {
     ancestry: Set<string>
   ): { tables: Map<string, TableBatchPreview>; graph: EntityGraphNode[] } {
     const rows = entities.flatMap((entity) => spec.extractRows(entity));
-    const rootColumns = resolveColumns(spec.columns, rows, spec.dynamicColumnPrefixes);
+    const baseColumns = columnsToNames(spec.columns);
+    const rootResolved = resolveColumns(baseColumns, rows, spec.dynamicColumnPrefixes, spec.includeUdefColumns ?? false);
     const root = this.buildTable(
       spec.tableName,
       spec.physicalTableName ?? spec.tableName,
-      rootColumns,
+      rootResolved.columns,
       spec.keys ?? [],
       rows,
       operation,
       spec.tableKind ?? "built-in",
+      baseColumns,
+      rootResolved.udefColumns,
       spec.primaryKeyColumn
     );
 
@@ -236,15 +310,20 @@ export class EntityBatchMapper {
       });
 
       if (childRows.length > 0) {
-        const childColumns = resolveColumns(child.columns, childRows, child.dynamicColumnPrefixes);
+        const childBaseColumns = columnsToNames(child.columns);
+        const childResolved = resolveColumns(childBaseColumns, childRows, child.dynamicColumnPrefixes, child.includeUdefColumns ?? false);
+        // Honor forceUpsert: if child.forceUpsert is true, always use "upsert" operation
+        const childOperation: OperationMode = child.forceUpsert ? "upsert" : operation;
         const childTable = this.buildTable(
           child.tableName,
           child.physicalTableName ?? child.tableName,
-          childColumns,
+          childResolved.columns,
           child.keys ?? [],
           childRows,
-          operation,
+          childOperation,
           child.tableKind ?? "built-in",
+          childBaseColumns,
+          childResolved.udefColumns,
           child.primaryKeyColumn
         );
 
@@ -328,6 +407,8 @@ export class EntityBatchMapper {
     rows: Record<string, unknown>[],
     mode: OperationMode,
     tableKind: TableBatchPreview["tableKind"],
+    baseColumns: string[],
+    udefColumns: string[],
     primaryKeyColumn?: string
   ): TableBatchPreview {
     const batch: TableBatchPreview = {
@@ -338,6 +419,8 @@ export class EntityBatchMapper {
       tableKind,
       executionOrder: this.nextExecutionOrder++,
       columns,
+      baseColumns,
+      udefColumns,
       keys,
       rows: rows.map((row) => ({ values: projectRow(columns, row) }))
     };

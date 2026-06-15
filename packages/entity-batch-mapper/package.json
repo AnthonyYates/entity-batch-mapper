@@ -5,14 +5,56 @@
   "description": "Maps SuperOffice entities into insert and upsert table batches.",
   "type": "module",
   "main": "dist/index.js",
-  "types": "src/index.ts",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
+  "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test tests/**/*.test.js"
+    "test": "npm run build && node --test tests/**/*.test.js",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test"
+  },
+  "keywords": [
+    "superoffice",
+    "crm",
+    "entity",
+    "batch",
+    "mapper",
+    "insert",
+    "upsert",
+    "mass-operation"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "SuperOffice",
+    "url": "https://www.superoffice.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/superoffice/entity-batch-mapper.git",
+    "directory": "packages/entity-batch-mapper"
+  },
+  "homepage": "https://github.com/superoffice/entity-batch-mapper/tree/main/packages/entity-batch-mapper#readme",
+  "bugs": {
+    "url": "https://github.com/superoffice/entity-batch-mapper/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "peerDependencies": {
     "@superoffice/webapi": ">=10.2.1 <11"

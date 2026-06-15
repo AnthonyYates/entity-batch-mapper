@@ -1,6 +1,7 @@
 import type { SelectionEntity } from "@superoffice/webapi";
 import { defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { selectionColumns } from "./shared/selection-columns.js";
 
 export function createSelectionEntitySpec(): EntityBatchMapperSpec<SelectionEntity> {
   return defineEntitySpec<SelectionEntity>({
@@ -9,15 +10,7 @@ export function createSelectionEntitySpec(): EntityBatchMapperSpec<SelectionEnti
     physicalTableName: "selection",
     tableKind: "built-in",
     primaryKeyColumn: "selection_id",
-    columns: [
-      "selection_id",
-      "name",
-      "associate_id",
-      "selection_type",
-      "target_table_number",
-      "target_table_name",
-      "completed",
-    ],
+    columns: selectionColumns,
     keys: ["selection_id"],
     extractRows: (entity) => [{
       selection_id: entity.selectionId ?? 0,

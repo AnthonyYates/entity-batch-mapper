@@ -31,8 +31,12 @@ export function pickExtraFields(customFields: unknown): Record<string, unknown> 
   return extra;
 }
 
-export function pickUdefFields(customFields: unknown): Record<string, unknown> {
+export function pickUdefFields(
+  customFields: unknown,
+  reservedNames?: Iterable<string>,
+): Record<string, unknown> {
   const dictionary = toFieldDictionary(customFields);
+  const reserved = reservedNames ? new Set(reservedNames) : undefined;
   const udef: Record<string, unknown> = {};
 
   for (const [key, value] of Object.entries(dictionary)) {
@@ -41,6 +45,12 @@ export function pickUdefFields(customFields: unknown): Record<string, unknown> {
     }
 
     if (key.startsWith("x_")) {
+      continue;
+    }
+
+    // A UDEF key that collides with a declared base column is ignored so the
+    // base value always wins.
+    if (reserved?.has(key)) {
       continue;
     }
 

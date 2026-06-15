@@ -1,8 +1,13 @@
 import { childOf, defineEntitySpec } from "../specHelpers.js";
-import { EntityBatchMapperSpec } from "../types.js";
+import { EntityBatchMapperSpec, columnsToNames } from "../types.js";
 import type { ContactEntity, EntityElement, Person, PersonEntity, StructuredAddress } from "@superoffice/webapi";
 import { ADDRESS_COLUMNS, CONTACT_ADDRESS_POSTAL_TYPE, CONTACT_ADDRESS_STREET_TYPE } from "./shared/address.js";
 import { pickExtraFields, pickUdefFields } from "./shared/customFields.js";
+import { contactColumns } from "./shared/contact-columns.js";
+import { emailExtractColumns } from "./shared/tables/email-extract.js";
+import { phoneExtractColumns } from "./shared/tables/phone-extract.js";
+import { urlExtractColumns } from "./shared/tables/url-extract.js";
+import { addressExtractColumns } from "./shared/tables/address-extract.js";
 
 type PersonLike = Person & Partial<PersonEntity>;
 
@@ -55,8 +60,8 @@ function buildAddressRow(
     state: structured.state ?? "",
     county: structured.county ?? "",
     zipcode: structured.zipcode ?? "",
-    wgs84_latitude: latitude ?? null,
-    wgs84_longitude: longitude ?? null
+    wgs84latitude: latitude ?? null,
+    wgs84longitude: longitude ?? null
   };
 }
 
@@ -67,8 +72,9 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
     physicalTableName: "contact",
     tableKind: "built-in",
     primaryKeyColumn: "contact_id",
-    columns: ["contact_id", "name", "country_id", "business_idx", "category_idx"],
+    columns: contactColumns,
     dynamicColumnPrefixes: ["x_"],
+    includeUdefColumns: true,
     keys: ["contact_id"],
     extractRows: (entity) => [{
       contact_id: pickContactId(entity),
@@ -77,6 +83,7 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
       business_idx: entity.business?.id ?? 0,
       category_idx: entity.category?.id ?? 0,
       ...pickExtraFields(entity.customFields),
+      ...pickUdefFields(entity.customFields, columnsToNames(contactColumns)),
     }],
     children: [
       childOf("emails", {
@@ -84,7 +91,7 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
         tableName: "contact.email",
         physicalTableName: "email",
         tableKind: "built-in",
-        columns: ["contact_id", "person_id", "email_address"],
+        columns: emailExtractColumns,
         keys: ["contact_id", "person_id", "email_address"],
         extractRows: (value, entity) => {
           if (!Array.isArray(value)) {
@@ -104,7 +111,7 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
         tableName: "contact.url",
         physicalTableName: "url",
         tableKind: "built-in",
-        columns: ["contact_id", "url_address"],
+        columns: urlExtractColumns,
         keys: ["contact_id", "url_address"],
         extractRows: (value, entity) => {
           if (!Array.isArray(value)) {
@@ -123,8 +130,8 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
         tableName: "contact.phone",
         physicalTableName: "phone",
         tableKind: "built-in",
-        columns: ["contact_id", "person_id", "phone_number", "is_fax"],
-        keys: ["contact_id", "person_id", "phone_number", "is_fax"],
+        columns: phoneExtractColumns,
+        keys: ["owner_id", "ptype_idx", "phone"],
         extractRows: (value, entity) => {
           if (!Array.isArray(value)) {
             return [];
@@ -132,10 +139,9 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
 
           const contactId = pickContactId(entity);
           return value.map((phone) => ({
-            contact_id: contactId,
-            person_id: 0,
-            phone_number: pickElementValue(phone as EntityElement),
-            is_fax: 0
+            owner_id: contactId,
+            ptype_idx: 2,
+            phone: pickElementValue(phone as EntityElement)
           }));
         }
       }),
@@ -144,8 +150,8 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
         tableName: "contact.fax",
         physicalTableName: "phone",
         tableKind: "built-in",
-        columns: ["contact_id", "person_id", "phone_number", "is_fax"],
-        keys: ["contact_id", "person_id", "phone_number", "is_fax"],
+        columns: phoneExtractColumns,
+        keys: ["owner_id", "ptype_idx", "phone"],
         extractRows: (value, entity) => {
           if (!Array.isArray(value)) {
             return [];
@@ -153,10 +159,9 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
 
           const contactId = pickContactId(entity);
           return value.map((fax) => ({
-            contact_id: contactId,
-            person_id: 0,
-            phone_number: pickElementValue(fax as EntityElement),
-            is_fax: 1
+            owner_id: contactId,
+            ptype_idx: 4,
+            phone: pickElementValue(fax as EntityElement)
           }));
         }
       }),
@@ -166,7 +171,12 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
         physicalTableName: "person",
         tableKind: "built-in",
         primaryKeyColumn: "person_id",
-        columns: ["person_id", "contact_id", "firstname", "lastname"],
+        columns: [
+          { name: "person_id", dataType: "int", source: "child" },
+          { name: "contact_id", dataType: "int", source: "child" },
+          { name: "firstname", dataType: "string", source: "child" },
+          { name: "lastname", dataType: "string", source: "child" }
+        ],
         keys: ["person_id"],
         linkedEntityType: "person",
         extractEntities: (value) => {
@@ -187,7 +197,7 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
         tableName: "contact.address",
         physicalTableName: "address",
         tableKind: "built-in",
-        columns: ADDRESS_COLUMNS,
+        columns: addressExtractColumns,
         keys: ["owner_id", "atype_idx"],
         extractRows: (value, entity) => {
           if (!value || typeof value !== "object") {
@@ -226,27 +236,6 @@ export function createContactEntitySpec(): EntityBatchMapperSpec<ContactEntityIn
           }
 
           return rows;
-        }
-      }),
-      childOf("customFields", {
-        entityType: "contact.udef-small",
-        tableName: "contact.udef-small",
-        physicalTableName: "udcontactsmall",
-        tableKind: "udef-small",
-        columns: ["contact_id"],
-        dynamicColumnPrefixes: [""],
-        keys: ["contact_id"],
-        extractRows: (value, entity) => {
-          const udef = pickUdefFields(value);
-          const keys = Object.keys(udef);
-          if (keys.length === 0) {
-            return [];
-          }
-
-          return [{
-            contact_id: pickContactId(entity),
-            ...udef,
-          }];
         }
       })
     ]

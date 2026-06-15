@@ -1,8 +1,12 @@
 import { childOf, defineEntitySpec } from "../specHelpers.js";
-import { EntityBatchMapperSpec } from "../types.js";
+import { EntityBatchMapperSpec, columnsToNames } from "../types.js";
 import type { EntityElement, PersonEntity, StructuredAddress } from "@superoffice/webapi";
-import { ADDRESS_COLUMNS, PERSON_ADDRESS_STREET_TYPE } from "./shared/address.js";
+import { PERSON_ADDRESS_STREET_TYPE } from "./shared/address.js";
+import { addressExtractColumns } from "./shared/tables/address-extract.js";
+import { emailExtractColumns } from "./shared/tables/email-extract.js";
+import { phoneExtractColumns } from "./shared/tables/phone-extract.js";
 import { pickExtraFields, pickUdefFields } from "./shared/customFields.js";
+import { personColumns } from "./shared/person-columns.js";
 
 type PersonEntityInput = PersonEntity;
 
@@ -37,8 +41,9 @@ export function createPersonEntitySpec(): EntityBatchMapperSpec<PersonEntityInpu
     physicalTableName: "person",
     tableKind: "built-in",
     primaryKeyColumn: "person_id",
-    columns: ["person_id", "contact_id", "firstname", "lastname"],
+    columns: personColumns,
     dynamicColumnPrefixes: ["x_"],
+    includeUdefColumns: true,
     keys: ["person_id"],
     extractRows: (entity) => [{
       person_id: entity.personId ?? 0,
@@ -46,6 +51,7 @@ export function createPersonEntitySpec(): EntityBatchMapperSpec<PersonEntityInpu
       firstname: entity.firstname ?? "",
       lastname: entity.lastname ?? "",
       ...pickExtraFields(entity.customFields),
+      ...pickUdefFields(entity.customFields, columnsToNames(personColumns)),
     }],
     children: [
       childOf("emails", {
@@ -53,7 +59,7 @@ export function createPersonEntitySpec(): EntityBatchMapperSpec<PersonEntityInpu
         tableName: "person.email",
         physicalTableName: "email",
         tableKind: "built-in",
-        columns: ["contact_id", "person_id", "email_address"],
+        columns: emailExtractColumns,
         keys: ["contact_id", "person_id", "email_address"],
         extractRows: (value, entity) => {
           if (!Array.isArray(value)) {
@@ -74,20 +80,18 @@ export function createPersonEntitySpec(): EntityBatchMapperSpec<PersonEntityInpu
         tableName: "person.phone",
         physicalTableName: "phone",
         tableKind: "built-in",
-        columns: ["contact_id", "person_id", "phone_number", "is_fax"],
-        keys: ["contact_id", "person_id", "phone_number", "is_fax"],
+        columns: phoneExtractColumns,
+        keys: ["owner_id", "ptype_idx", "phone"],
         extractRows: (value, entity) => {
           if (!Array.isArray(value)) {
             return [];
           }
 
           const personId = entity.personId ?? 0;
-          const contactId = entity.contact?.contactId ?? 0;
           return value.map((phone) => ({
-            contact_id: contactId,
-            person_id: personId,
-            phone_number: pickElementValue(phone as EntityElement),
-            is_fax: 0
+            owner_id: personId,
+            ptype_idx: 9,
+            phone: pickElementValue(phone as EntityElement)
           }));
         }
       }),
@@ -96,7 +100,7 @@ export function createPersonEntitySpec(): EntityBatchMapperSpec<PersonEntityInpu
         tableName: "person.address",
         physicalTableName: "address",
         tableKind: "built-in",
-        columns: ADDRESS_COLUMNS,
+        columns: addressExtractColumns,
         keys: ["owner_id", "atype_idx"],
         extractRows: (value, entity) => {
           if (!value || typeof value !== "object") {
@@ -123,28 +127,8 @@ export function createPersonEntitySpec(): EntityBatchMapperSpec<PersonEntityInpu
             state: address.street?.state ?? "",
             county: address.street?.county ?? "",
             zipcode: address.street?.zipcode ?? "",
-            wgs84_latitude: address.wgs84Latitude ?? null,
-            wgs84_longitude: address.wgs84Longitude ?? null
-          }];
-        }
-      }),
-      childOf("customFields", {
-        entityType: "person.udef-small",
-        tableName: "person.udef-small",
-        physicalTableName: "udpersonsmall",
-        tableKind: "udef-small",
-        columns: ["person_id"],
-        dynamicColumnPrefixes: [""],
-        keys: ["person_id"],
-        extractRows: (value, entity) => {
-          const udef = pickUdefFields(value);
-          if (Object.keys(udef).length === 0) {
-            return [];
-          }
-
-          return [{
-            person_id: entity.personId ?? 0,
-            ...udef,
+            wgs84latitude: address.wgs84Latitude ?? null,
+            wgs84longitude: address.wgs84Longitude ?? null
           }];
         }
       })

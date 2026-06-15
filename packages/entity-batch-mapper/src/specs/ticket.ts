@@ -1,6 +1,7 @@
 import type { TicketEntity } from "@superoffice/webapi";
 import { childOf, defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { ticketColumns, ticketPersonColumns } from "./shared/ticket-columns.js";
 
 export function createTicketEntitySpec(): EntityBatchMapperSpec<TicketEntity> {
   return defineEntitySpec<TicketEntity>({
@@ -9,18 +10,7 @@ export function createTicketEntitySpec(): EntityBatchMapperSpec<TicketEntity> {
     physicalTableName: "ticket",
     tableKind: "built-in",
     primaryKeyColumn: "ticket_id",
-    columns: [
-      "ticket_id",
-      "title",
-      "owned_by",
-      "person_id",
-      "category_id",
-      "priority_id",
-      "status_id",
-      "base_status",
-      "origin",
-      "deadline",
-    ],
+    columns: ticketColumns,
     keys: ["ticket_id"],
     extractRows: (entity) => [{
       ticket_id: entity.ticketId ?? 0,
@@ -40,7 +30,7 @@ export function createTicketEntitySpec(): EntityBatchMapperSpec<TicketEntity> {
         tableName: "ticket.person",
         physicalTableName: "ticket_person",
         tableKind: "built-in",
-        columns: ["ticket_id", "person_id"],
+        columns: ticketPersonColumns,
         keys: ["ticket_id", "person_id"],
         extractRows: (value, parentEntity) => {
           if (!Array.isArray(value)) {

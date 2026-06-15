@@ -56,7 +56,7 @@ The default mapper includes:
 - Contact main-table mapping.
 - Recursive Contact -> Person expansion.
 - Harmonized shared `email` and `phone` table projections for both Contact and Person rows.
-- UDEF small-table projection (`udcontactsmall`, `udpersonsmall`) with ProgID columns for upsert.
+- UDEF and extra (`x_`) custom fields flattened as columns on the main entity table (UDEF columns are emitted on upsert).
 
 Each table preview includes an `executionOrder` index that can be used to apply payloads in deterministic parent-first sequence.
 

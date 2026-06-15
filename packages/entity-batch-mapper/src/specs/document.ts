@@ -1,7 +1,9 @@
 import type { DocumentEntity } from "@superoffice/webapi";
 import { childOf, defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { columnsToNames } from "../types.js";
 import { pickExtraFields, pickUdefFields } from "./shared/customFields.js";
+import { documentColumns } from "./shared/document-columns.js";
 
 export function createDocumentEntitySpec(): EntityBatchMapperSpec<DocumentEntity> {
   return defineEntitySpec<DocumentEntity>({
@@ -10,19 +12,9 @@ export function createDocumentEntitySpec(): EntityBatchMapperSpec<DocumentEntity
     physicalTableName: "document",
     tableKind: "built-in",
     primaryKeyColumn: "document_id",
-    columns: [
-      "document_id",
-      "header",
-      "name",
-      "associate_id",
-      "contact_id",
-      "person_id",
-      "project_id",
-      "sale_id",
-      "date",
-      "completed",
-    ],
+    columns: documentColumns,
     dynamicColumnPrefixes: ["x_"],
+    includeUdefColumns: true,
     keys: ["document_id"],
     extractRows: (entity) => [{
       document_id: entity.documentId ?? 0,
@@ -36,28 +28,8 @@ export function createDocumentEntitySpec(): EntityBatchMapperSpec<DocumentEntity
       date: entity.date ?? null,
       completed: entity.completed ?? 0,
       ...pickExtraFields(entity.customFields),
+      ...pickUdefFields(entity.customFields, columnsToNames(documentColumns)),
     }],
-    children: [
-      childOf("customFields", {
-        entityType: "document.udef-small",
-        tableName: "document.udef-small",
-        physicalTableName: "uddocsmall",
-        tableKind: "udef-small",
-        columns: ["document_id"],
-        dynamicColumnPrefixes: [""],
-        keys: ["document_id"],
-        extractRows: (value, entity) => {
-          const udef = pickUdefFields(value);
-          if (Object.keys(udef).length === 0) {
-            return [];
-          }
-
-          return [{
-            document_id: entity.documentId ?? 0,
-            ...udef,
-          }];
-        },
-      }),
-    ],
+    children: [],
   });
 }

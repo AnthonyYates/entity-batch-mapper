@@ -1,7 +1,9 @@
 import type { ProjectEntity } from "@superoffice/webapi";
 import { childOf, defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { columnsToNames } from "../types.js";
 import { pickExtraFields, pickUdefFields } from "./shared/customFields.js";
+import { projectColumns, projectUrlColumns } from "./shared/project-columns.js";
 
 export function createProjectEntitySpec(): EntityBatchMapperSpec<ProjectEntity> {
   return defineEntitySpec<ProjectEntity>({
@@ -10,8 +12,9 @@ export function createProjectEntitySpec(): EntityBatchMapperSpec<ProjectEntity> 
     physicalTableName: "project",
     tableKind: "built-in",
     primaryKeyColumn: "project_id",
-    columns: ["project_id", "name", "project_number", "associate_id", "status_id", "type_id", "completed"],
+    columns: projectColumns,
     dynamicColumnPrefixes: ["x_"],
+    includeUdefColumns: true,
     keys: ["project_id"],
     extractRows: (entity) => [{
       project_id: entity.projectId ?? 0,
@@ -22,28 +25,9 @@ export function createProjectEntitySpec(): EntityBatchMapperSpec<ProjectEntity> 
       type_id: entity.projectType?.id ?? 0,
       completed: entity.completed ? 1 : 0,
       ...pickExtraFields(entity.customFields),
+      ...pickUdefFields(entity.customFields, columnsToNames(projectColumns)),
     }],
     children: [
-      childOf("customFields", {
-        entityType: "project.udef-small",
-        tableName: "project.udef-small",
-        physicalTableName: "udprojectsmall",
-        tableKind: "udef-small",
-        columns: ["project_id"],
-        dynamicColumnPrefixes: [""],
-        keys: ["project_id"],
-        extractRows: (value, entity) => {
-          const udef = pickUdefFields(value);
-          if (Object.keys(udef).length === 0) {
-            return [];
-          }
-
-          return [{
-            project_id: entity.projectId ?? 0,
-            ...udef,
-          }];
-        },
-      }),
       childOf("projectMembers", {
         linkedEntityType: "project-member",
         entityType: "project-member",
@@ -57,7 +41,7 @@ export function createProjectEntitySpec(): EntityBatchMapperSpec<ProjectEntity> 
         tableName: "project.url",
         physicalTableName: "url",
         tableKind: "built-in",
-        columns: ["project_id", "url_address", "description"],
+        columns: projectUrlColumns,
         keys: ["project_id", "url_address"],
         extractRows: (value, parentEntity) => {
           if (!Array.isArray(value)) {

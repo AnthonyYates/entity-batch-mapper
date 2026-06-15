@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@superoffice/entity-batch-mapper": "file:../../packages/entity-batch-mapper",
-    "@superoffice/entity-batch-mapper-test-data": "file:../../packages/entity-batch-mapper-test-data"
+    "@superoffice/entity-batch-mapper-test-data": "file:../../packages/entity-batch-mapper-test-data",
+    "@superoffice/webapi": "file:../../../../FileSet/ApiServices/Clients/TypeScript/superoffice.webapi"
   }
 }

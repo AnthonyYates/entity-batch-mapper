@@ -1,7 +1,9 @@
 import type { AppointmentEntity } from "@superoffice/webapi";
 import { childOf, defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { columnsToNames } from "../types.js";
 import { pickExtraFields, pickUdefFields } from "./shared/customFields.js";
+import { appointmentColumns } from "./shared/appointment-columns.js";
 
 export function createAppointmentEntitySpec(): EntityBatchMapperSpec<AppointmentEntity> {
   return defineEntitySpec<AppointmentEntity>({
@@ -10,18 +12,9 @@ export function createAppointmentEntitySpec(): EntityBatchMapperSpec<Appointment
     physicalTableName: "appointment",
     tableKind: "built-in",
     primaryKeyColumn: "appointment_id",
-    columns: [
-      "appointment_id",
-      "title",
-      "associate_id",
-      "contact_id",
-      "person_id",
-      "project_id",
-      "start_date",
-      "end_date",
-      "completed",
-    ],
+    columns: appointmentColumns,
     dynamicColumnPrefixes: ["x_"],
+    includeUdefColumns: true,
     keys: ["appointment_id"],
     extractRows: (entity) => [{
       appointment_id: entity.appointmentId ?? 0,
@@ -34,28 +27,8 @@ export function createAppointmentEntitySpec(): EntityBatchMapperSpec<Appointment
       end_date: entity.endDate ?? null,
       completed: entity.completed ?? 0,
       ...pickExtraFields(entity.customFields),
+      ...pickUdefFields(entity.customFields, columnsToNames(appointmentColumns)),
     }],
-    children: [
-      childOf("customFields", {
-        entityType: "appointment.udef-small",
-        tableName: "appointment.udef-small",
-        physicalTableName: "udappntsmall",
-        tableKind: "udef-small",
-        columns: ["appointment_id"],
-        dynamicColumnPrefixes: [""],
-        keys: ["appointment_id"],
-        extractRows: (value, entity) => {
-          const udef = pickUdefFields(value);
-          if (Object.keys(udef).length === 0) {
-            return [];
-          }
-
-          return [{
-            appointment_id: entity.appointmentId ?? 0,
-            ...udef,
-          }];
-        },
-      }),
-    ],
+    children: [],
   });
 }

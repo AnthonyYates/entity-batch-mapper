@@ -1,6 +1,7 @@
 import type { ProjectMember } from "@superoffice/webapi";
 import { defineEntitySpec } from "../specHelpers.js";
 import type { EntityBatchMapperSpec } from "../types.js";
+import { projectMemberColumns } from "./shared/projectmember-columns.js";
 
 export function createProjectMemberEntitySpec(): EntityBatchMapperSpec<ProjectMember> {
   return defineEntitySpec<ProjectMember>({
@@ -9,14 +10,7 @@ export function createProjectMemberEntitySpec(): EntityBatchMapperSpec<ProjectMe
     physicalTableName: "projectmember",
     tableKind: "built-in",
     primaryKeyColumn: "projectmember_id",
-    columns: [
-      "projectmember_id",
-      "project_id",
-      "person_id",
-      "contact_id",
-      "projectmember_type_id",
-      "comment",
-    ],
+    columns: projectMemberColumns,
     keys: ["projectmember_id"],
     extractRows: (entity) => [{
       projectmember_id: entity.projectmemberId ?? 0,
